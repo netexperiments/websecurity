@@ -1,0 +1,7 @@
+evaluator_id,cases,definite,same,different,ambiguous,no_fit,missing_category,insufficient,out_of_scope,reference_agreement_percent
+R1,24,24,18,6,0,0,0,0,0,75.0
+R2,24,10,5,5,12,1,1,0,0,50.0
+R3,24,24,16,8,0,0,0,0,0,66.7
+R4,24,19,16,3,4,1,0,0,0,84.2
+R5,24,17,11,6,7,0,0,0,0,64.7
+Total,120,94,66,28,23,2,1,0,0,70.2

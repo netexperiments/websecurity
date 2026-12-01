@@ -48,7 +48,9 @@ nav:
         - Cross-Site Request Forgery (CSRF): labs/attacks/csrf.md
         - Clickjacking: labs/attacks/clickjacking.md
         - Server-Side Request Forgery (SSRF): labs/attacks/ssrf.md
-  - Reproducibility: reproducibility.md
+  - Reproducibility:
+    - Environment and Artifacts: reproducibility.md
+    - Taxonomy Assessment: evaluation-data.md
   - Extending Hackergram: extending.md
   - Safety and Ethical Use: safety.md
   - Software Release, License and Citation: release.md

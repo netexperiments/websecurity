@@ -3,6 +3,10 @@
 This page lists every artifact associated with the Hackergram publication, and the environment it was
 tested in, so the experiments on this site can be reproduced even after Hackergram continues to evolve.
 
+<!-- taxonomy-assessment-evidence:start -->
+The [taxonomy assessment data](evaluation-data.md) provide the original questionnaire, evaluator responses identified as R1–R5, the authors' reference classifications, and reproducible agreement calculations for the review paper.
+<!-- taxonomy-assessment-evidence:end -->
+
 !!! note "Documentation version: v1.0"
     This documentation corresponds to Hackergram v1.0, the version associated with the Computer Networks
     software article. The `v1.0` release tag has not been created yet; until it is, the source code is pinned
