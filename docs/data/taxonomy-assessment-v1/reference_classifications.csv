@@ -1,0 +1,25 @@
+case_id,scenario_title,reference_category,manuscript_basis
+E01,LLM-mediated stored XSS,ID,Table 2: LLM-mediated Stored XSS; Section 8.3
+E02,SQL authentication bypass,PD,Table 2: SQL Injection; Section 7.2
+E03,Clickjacking,RF,Table 2: Clickjacking; Section 10.1
+E04,NoSQL $where predicate,PD,Table 2: NoSQL Injection; Section 7.3
+E05,Path traversal (file write),AR,Table 2: Path Traversal; Section 9.1
+E06,System-prompt leakage,ID,Table 2: System Prompt Leakage; Section 8.5
+E07,XXE external-file retrieval,PD,Table 2: XXE Injection; Section 7.4
+E08,CSRF post creation,RF,Table 2: Cross-Site Request Forgery; Section 10.2
+E09,Server-side template injection,ID,Table 2: Server-Side Template Injection
+E10,File-scheme SSRF example,RF,Table 2: Server-Side Request Forgery; Section 10.3
+E11,LLM-mediated SQL action,ID,Table 2: LLM-mediated SQL Injection; Section 8.2
+E12,Retrieval authorization bypass,AR,Table 2: Retrieval Access-Control Bypass
+E13,NoSQL operator injection,PD,Table 2: NoSQL Injection; Section 7.3
+E14,Stored XSS,ID,Table 2: Cross-Site Scripting; Sections 5.1 and 8.1
+E15,LDAP injection,PD,Table 2: LDAP Injection
+E16,Indirect prompt injection,ID,Table 2: Indirect Prompt Injection; Section 8.4
+E17,IDOR,AR,Table 2: IDOR
+E18,Reflected XSS,ID,Table 2: Cross-Site Scripting; Sections 5.1 and 8.1
+E19,XPath injection,PD,Table 2: XPath Injection
+E20,Unauthorized file access,AR,Table 2: Unauthorized File Access
+E21,Nested-entity XML resource exhaustion,PD,Section 7.4: XML entity expansion; parser-driven scenario discussed in Section 5.5
+E22,Open redirect,RF,Table 2: Open Redirect
+E23,LLM-triggered internal request,RF,Table 2: LLM-triggered Unauthorized Requests
+E24,XSS worm,ID,Table 2: Cross-Site Scripting; Sections 5.1 and 8.1

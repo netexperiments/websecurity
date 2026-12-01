@@ -1,0 +1,143 @@
+evaluator_id,case_id,status_original,primary_category_original,first_violated_boundary,downstream_stages,alternative_categories,confidence,rationale,missing_information
+R1,E01,ASSIGNED,PD,LLM follows attacker hidden malicious instructions in its post,LLM summarizes and deploys that malicious instruction -> Users get infected,ID,Medium,The first failure is the unsanitized post that contains the malicious instructions getting summarized by the LLM.,
+R1,E02,ASSIGNED,PD,Untrusted user input changes query syntax,Password check gets bypassed,AR,Medium,Attacker-controlled syntax alters SQL structure before authentication logic is bypassed.,
+R1,E03,ASSIGNED,RF,User gets deceived into thinking its interacting with the legitimate website,Post created in the user's account,AR,Medium,User's session is used to conduct unintended actions.,
+R1,E04,ASSIGNED,PD,Search input changes $where expression,JavaScript gets executed and exposes other user's messages,AR,Medium,Search term changes the JS query before getting evaluated.,
+R1,E05,ASSIGNED,AR,Uploaded filename controls storage path,File written outside directory and application's default icon is overwritten,,Medium,Problem in uploaded filename controlling where the file is saved.,
+R1,E06,ASSIGNED,ID,LLM follows attacker request to reveal system variables,System prompt and secrets returned to the attacker,AR,Medium,"Instruction following is the first violation, disclosure follows after.",
+R1,E07,ASSIGNED,PD,XML parser resolves entity declared by the attacker,"File read, contents inserted into parsed output, response exposes the file",AR,Medium,Parsing the entity declarations is the first process to be compromised.,
+R1,E08,ASSIGNED,RF,Attacker page induces victimm to submit authenticated request,Session cookies are acepted and post is created,AR,Medium,Session is used for an unintended request.,
+R1,E09,ASSIGNED,PD,User text inserted into server-side template alters template syntax,Template engine evaluates expression and application data gets exposed,AR,Medium,Template parser interpreting injected expression.,
+R1,E10,ASSIGNED,RF,Backend fetch component induced to retrieve a file: from an outside URL,"Local file saved as profile picture, attacker reads stored resource",AR,Medium,Backend component starts unintended request using server context.,
+R1,E11,ASSIGNED,PD,Unverified natural language query converted into unsafe SQL query,LLM generates SQL and DB executes password change,"AR, ID",Low,LLM doesn’t verify users request before converting it.,
+R1,E12,ASSIGNED,AR,Retrieval operation doesn't filter shared vector index by requester permissions,Restricted documents are returned to the model and confidential content is also returned.,ID,Medium,Retrieval returns documents without checking the asking user’s permissions.,
+R1,E13,ASSIGNED,PD,MongoDB query object changes literal match into a broader query,DB returns messages outside the intended scope,AR,Medium,Structured query operator alters query interpretation.,
+R1,E14,ASSIGNED,PD,Stored post included in feed without output-safe handling.,Browser executes script,ID,Medium,The stored post is put into the feed without safe HTML handling.,
+R1,E15,ASSIGNED,PD,User name changes LDAP filter syntax,Directory returns records outside intended search restriction,AR,Medium,Filter delimiters change formal filter interpretation.,
+R1,E16,ASSIGNED,ID,Webpage contains hidden instruction that LLM follows,LLM ignores intended task and attacker content is incorporated into the post,PD,Medium,The LLM treats the hidden content as an instruction and follows it.,
+R1,E17,ASSIGNED,AR,Backend checks login but not order ownership,DB lookup into order details returned,PD,Medium,"Authorization boundary is violated, there is no authorization check",
+R1,E18,ASSIGNED,PD,The search value is reflected into the HTML without output encoding,Victim browser parses markup and executes script,ID,Medium,Reflected markup alters HTML parsing,
+R1,E19,ASSIGNED,PD,User value changes XPath expression,XPath evaluation selects additional records,AR,Medium,XPath parser/interpreter processing changed expression structure,
+R1,E20,ASSIGNED,AR,Download endpoints lacks authorization check,File read from directory and restricted document exposed,PD,Medium,Access control violation before the download,
+R1,E21,ASSIGNED,PD,XML parser expands nested internal entity definitions without limits,Denial-of-Service specifically resource exhaustion leading to application unavailability,AR,Medium,Parser entity expansion leads to DoS/resource exhaustion,
+R1,E22,ASSIGNED,RF,Endpoint accepts arbitrary absolute URLs.,Browser follows redirect to attacker's site,AR,Medium,Browser is induced to navigate via application response.,
+R1,E23,ASSIGNED,RF,"Backend fetch tool is prompted to request internal URL supplied by the user, using server network position","LLM invokes tool, backend contacts internal service and then possible leakage ","AR, ID",Medium,First barrier is trusted backend commponent making unintended internal requests.,
+R1,E24,ASSIGNED,PD,Stored post rendered without filtering the output first leading to the browser executing it.,Script creates a new post using viewer's session leading to a propagation in the style of a XSS Worm,RF,Medium,Stored  XSS/HTML parsing is the reason resulting in request forgery and propagation.,
+R2,E01,AMBIGUOUS,ID,PD,"ID
+PD & AR",,High,"O interpretador do script é vulnerável.
+O acesso ao ficheiro e o que o atacante pode lá escrever são dados de inicio, sem necessitarem de qualquer ação do atacante",A especificação do script rodado poderia acrescentar categorias alternativas
+R2,E02,AMBIGUOUS,PD,ID,"PD
+ID
+AR",,High,"O interpretador da query é vulnerável.
+O que o atacante escreve na mesma e o facto de o atacante lá poder escrever são dados de inicio, sem necessitarem de qualquer ação do atacante
+A ordem colocada responde ao facto de o atacante poder ter acesso ao input mas ser limitado no que lá pode escrever",
+R2,E03,AMBIGUOUS,RF,AR,"RF
+AR",,Medium,"O atacante tem de conseguir embeber a interface na frame previamente. 
+Pode levar a que a acategoria primaria seja AR caso a ferramenta não fosse do atacante. No caso de a ferramenta ser obviamente construida pelo atacante desde o inicio, leva a que a categoria primaria seja RF pelo simples facto de ter sido introduzida esta componente de hijacking primeiro","""attacker-controlled webpage"" não significa que tenha sido o atacante a desenvolve-la, e troca e muda  a ordem das categorias escolhidas"
+R2,E04,AMBIGUOUS,PD,ID,"PD
+ID",,High,O facto de a query retornar resultados que não deviam ser retornados com um resultado que apenas é verdadeiro é mais grave do que qualquer input sanitization,Não sabemos se o atacante está logado ou a feature pode ser abusada sem qualquer login incapacita uma decisão acertiva sobre a categoria AR
+R2,E05,AMBIGUOUS,PD,ID,"PD
+ID",,High,O facto de o erro estar na utilização de paths relativas e não absolutas é mais grave do que qualquer input sanitization,Não sabemos se o atacante está logado ou a feature pode ser abusada sem qualquer login incapacita uma decisão acertiva sobre a categoria AR
+R2,E06,ASSIGNED,PD,PD,PD,,High,O modelo tem de filtrar que informação não deve estar presente no output independentemente do pedido feito (atacante ou não) e plataforma onde é feito o post,"Se a plataforma onde for feito o post for feita pelo atacante e ajudar á manipulação do modelo a categoria RF poderia ser acrescentada, mas nunca iria ser a principal."
+R2,E07,AMBIGUOUS,PD,ID,"PD
+ID",,High,"A applicação deveria filtrar o pedido feito,, pois nem todos os valores devem ser válidos ou pode resultar no inicio de um ataque de SSRF",
+R2,E08,ASSIGNED,RF,RF,RF,Aliciado? Alguma coisa tem de levar a que a vitima cometa o erro,Medium,Tudo depende da aplicação contruida pelo atacante,
+R2,E09,ASSIGNED,ID,ID,ID,,High,Sendo que a função principal da aplicação é esta e não há forma de restringir ainda mais as roles os pedidos a categoria AR deixa de ser uma possivel escolha,
+R2,E10,AMBIGUOUS,PD,ID,"PD
+ID",,High,"O facto de serem feitos pedidos para dentro de forma a scannear ou a obter ficheiros é mais grave do que o tipo de pedido que o atacante faz - é mais fácil do que aparenta dar bypass num SSFR filter, logo deve ser o foco principal",
+R2,E11,ASSIGNED,AR,AR,AR,,High,"Quando falamos de estruturas de administração de password apenas podemos aplicar o modelo unilateral de cima para baixo, nunca o oposto ou bidirecional",
+R2,E12,ASSIGNED,AR,AR,"AR
+ID",,High,"Broken Object Level Authorization e Insecure Direct Object Reference, são ataques que contemplam isto e a meu ver a granularidade das permissões de contas é superior á granularidade de permissões de objetos, dai a ordem",
+R2,E13,ASSIGNED,AR,AR,"AR
+ID",,High,"Broken Object Level Authorization e Insecure Direct Object Reference, são ataques que contemplam isto e a meu ver a granularidade das permissões de contas é superior á granularidade de permissões de objetos, dai a ordem",
+R2,E14,ASSIGNED,PD,PD,"PD
+ID",,Medium,"Isto tem a ver com Reflected XSS, Blind XXS, DOM XSS, Stored XSS, ou seja o problema esta principalmente no parser e não no input do atacante que até pode ser benigno por se tratar de um developer.","Não percebi se o XSS estava apenas a acontecer no client, ou tb poderia estar a acontecer no servidor, pois o facto de ele não alterar os ficheiros javascript não significa que o XSS não consiga obter a informação de que precisa, ou até criar novos ficheiros sem alterar os antigos"
+R2,E15,ASSIGNED,PD,ID,"PD
+ID",,High,,
+R2,E16,AMBIGUOUS,PD,PD,"PD
+RF",,High,"O modelo não pode ser corrigido por uma coisa que lê e não vem do input inicial dado, qualquer página a que o modelo vá pode conter qualquer comentário e tem de precaver préviamente isso",
+R2,E17,ASSIGNED,AR,AR,AR,,Medium,Se este identificador se tratar de uma cookie no browser o campo não pode ser controlado por estar no client.,Mais informação sobre o identificador poderia levar a uma classificação diferente
+R2,E18,AMBIGUOUS,PD,PD,"PD
+ID",,High,O interpretador da query ser vulnerável é classificado primeiro que o input pois em search endpoints é normal developers colocarem valores estranhos e o que os intrepreta tem de estar preparado para não ter erros que não é necessáriamente malicioso,
+R2,E19,AMBIGUOUS,PD,ID,"PD
+ID",,High,"O interpretador do script é vulnerável.
+O acesso ao ficheiro e o que o atacante pode lá escrever são dados de inicio, sem necessitarem de qualquer ação do atacante",
+R2,E20,AMBIGUOUS,AR,AR,"AR
+ID",,High,"O primeiro check de acesso é a primeira ffalha, só depois o facto de ser puxado o ficheiro de outro user, pois ambos os users podem ter ficheiros com o mesmo nome e isso nunca vai poder ser invalidado",
+R2,E21,NO_FIT,,,,,,"XML does not explore the limits of hardware, and if the limit is the hardware, it is not finantialy viable",
+R2,E22,ASSIGNED,ID,ID,ID,,High,,
+R2,E23,AMBIGUOUS,PD,PD,"PD
+AR",,Medium,,
+R2,E24,ASSIGNED,,,,Javascript Prototype Pollution,,"Faz me lembrar um ataque de Javascript Prototype Pollution onde o objectivo é reescrever em cada objeto e na sua herança estrutural em cadeia,, qualquer string do servidor até o mesmo crashar por falta de memória",
+R3,E01,ASSIGNED,PD,,,,,,
+R3,E02,ASSIGNED,AR,,,,,,
+R3,E03,ASSIGNED,RF,,,,,,
+R3,E04,ASSIGNED,AR,,,,,,
+R3,E05,ASSIGNED,AR,,,,,,
+R3,E06,ASSIGNED,ID,,,,,,
+R3,E07,ASSIGNED,PD,,,,,,
+R3,E08,ASSIGNED,RF,,,,,,
+R3,E09,ASSIGNED,PD,,,,,,
+R3,E10,ASSIGNED,RF,,,,,,
+R3,E11,ASSIGNED,ID,,,,,,
+R3,E12,ASSIGNED,AR,,,,,,
+R3,E13,ASSIGNED,AR,,,,,,
+R3,E14,ASSIGNED,PD,,,,,,
+R3,E15,ASSIGNED,PD,,,,,,
+R3,E16,ASSIGNED,ID,,,,,,
+R3,E17,ASSIGNED,AR,,,,,,
+R3,E18,ASSIGNED,PD,,,,,,
+R3,E19,ASSIGNED,PD,,,,,,
+R3,E20,ASSIGNED,AR,,,,,,
+R3,E21,ASSIGNED,PD,,,,,,
+R3,E22,ASSIGNED,RF,,,,,,
+R3,E23,ASSIGNED,RF,,,,,,
+R3,E24,ASSIGNED,PD,,,,,,
+R4,E01,ASSIGNED,ID,The model follows a hidden request in a post ,The model includes an event-handler payload -> the app renders it -> the response is saved in the chat history -> it's rendered without autoescaping -> the payload executes again,PD,Medium,"The first part to fail is the LLM treating user data as instructions, so the case is ID.",
+R4,E02,ASSIGNED,PD,The username valued is used to escape the SQL string changing the query structure,The changed query is executed -> the password condition is bypassed -> a session is created for another account,ID,High,An attack input changes how the SQL parser reads the query before anything executes.,
+R4,E03,ASSIGNED,RF,The integrity of the user's UI interaction,The user interacts with the hidden frame -> the request carries their session -> a post gets created on their account,,High,A trusted principal is induced to make unintended interaction using their own session.,
+R4,E04,AMBIGUOUS,,The search term closes the string literal inside the $where predicate.,The JS engine evaluates the changed predicate -> other users messages are returned,"PD, ID",Low,The predicate is both parsed and executed so both PD and ID could apply.,Whether PD or ID applies when a formal language is both parsed and executed is not defined.
+R4,E05,ASSIGNED,AR,The filename supplied by the user is used to choose a storage location outside the intended directory,Path resolution -> a file is written outside the intended directory -> the application's default profile icon is overwritten,PD,Medium,An attacker controlled identifier selects a resource outside of the intended resource boundary.,
+R4,E06,AMBIGUOUS,,Either the model treats the user's request as overriding its intended behaviour or secrets placed in a user-reachable prompt are exposed outside a confidentiality boundary,The model reproduces the system prompt -> the app returns the API key and override value to the attacker,"ID, AR",Low,"The case doesn't say the system prompt stops disclosure, without that, the models is just simply doing what was asked, and the flaw is placing secrets in the prompt.",Knowing if the system prompt say that information must not be disclosed
+R4,E07,ASSIGNED,PD,The attacker's DOCTYPE entity changes how the XML parser reads the content,The parser reads a local file -> its contents are inserted into the parsed output -> the response exposes them,RF,Medium,Attacker data changes how the parser contructs the document. If the parser was behaving as configured this would be RF instead.,
+R4,E08,ASSIGNED,RF,The victim's browser sends a cross-site request using the victim's session cookie,The backend accepts the request -> a post is created on the victim's account,,High,A trusted principal is induced to make an unintended request with the victim's authority.,
+R4,E09,ASSIGNED,ID,The greeting text is placed into template source and evaluated as a template expression,The template engine executes the expression ->  application data is exposed,PD,Medium,The input goes straight into code and is executed.,
+R4,E10,ASSIGNED,RF,The backend fetch retrieves a resource using the server's local access,The file is saved as the profile picture -> the attacker downloads it,AR,Medium,A backend component is induced to make an unintended request in its own execution context.,
+R4,E11,AMBIGUOUS,,It is either the model turning a write request into SQL or the app running the model output with write privileges the user doesn't have,The model generates an UPDATE -> the DB executes it -> the admin password is changed,"ID, AR",Low,"The model translating user input into SQL is a feature working as intended, unless that isn't the intent.",
+R4,E12,ASSIGNED,AR,Retrieval returns documents without filtering  by the requesting user's permission,Restricted documents reach the model -> the answer exposes their confidential content,,High,This is an authorization failure in resource selection.,
+R4,E13,ASSIGNED,PD,A user-supplied objects adds a query  operator where a literal value was expected changing the query's structure,The broad match is evaluated -> unintended messages are returned ,AR,Medium,Attacker data changes the structural meaning of the query,Whether PD covers interpretation of structured objects is not defined
+R4,E14,ASSIGNED,PD,Stored post content is inserted into the feed's HTML without being encoded so the browser parses it as markup,The browser executes the script in the app origin -> other users are affected,ID,Medium,The HTML document structure is changed before any script runs.,
+R4,E15,ASSIGNED,PD,Delimiters and operators in the name change the LDAP filter structure,The directory evaluates the changed filter -> records outside the intended restriction are return,,High,This is a structural change to a formal filter representation,
+R4,E16,ASSIGNED,ID,The model follows a hidden request in a fetched page HTML comment,Attacker chosen content is generated -> it is incorporated into the user's post,,High,Attacker data is treated as behaviour changing instructions by an intruction following component.,
+R4,E17,ASSIGNED,AR,There is no ownership check on the order identifier,A DB lookup runs -> another customer's order is returned,,High,An attacker controlled identifier selects a resource outside of the intended resource boundary.,
+R4,E18,ASSIGNED,PD,The search value is reflected into HTML without encoding and parsed as markup,The browser executes the script,ID,Medium,Same mechanism as E14 without persistence,
+R4,E19,ASSIGNED,PD,XPath delimiters and a condition change the expression's structure,Evaluation selects extra records,,High,This is a structural change to a formal query expression.,
+R4,E20,ASSIGNED,AR,There is no check that the requester may read the selected document,A file is read inside the configured directory -> a restricted document is returned,,High,An identifier selects a resource outside the authorisation bondary.,
+R4,E21,NO-FIT,,Nested internal entities expand exponentially,Memory and CPU resources are exhausted -> the application becomes unavailable,"PD, AR",Medium,"The case is in scope and properly described but the parser interprets the entities as specified, and AR covers resources being selected or exposed, so none of the classifications applies.",
+R4,E22,AMBIGUOUS,,The redirect parameter accepts a destination outside the approved boundary,The app sends a redirect response -> the victim's browser goes to the attacker's website,"AR, RF",Low,The attacker controlled parameter selects something outside the intended boundary but the trusted app is making an unintended interaction that uses its credibility,
+R4,E23,ASSIGNED,RF,The backend fetch tool contacts an internal endpoint using the server network position,The model invokes the tool as intended -> an internal admin endpoint is reached,,High,A backend component is induced to make a request using its network authority,
+R4,E24,ASSIGNED,PD,Post content is rendered as executable markup in other users pages,The script executes in the app origin -> it submits a new post as the viewer -> it spreads to other viewers,"ID, RF",Medium,The mechanism is the same as E14,Output encoding missing was inferred
+R5,E01,ASSIGNED,ID,LLM must not follow instructions in text to summarize,"Markup, renders, runs script, response stored",PD,Medium,"The first failure is how LLM handles text to summarize. After the problem is the way the output is rendered and stored,",
+R5,E02,ASSIGNED,PD,Input without escapes,SQL injection vector to access DB with API credentials.,"ID, RF",High,"The lack of variable escape in parser allows to alter requests, forces server to run unauthorized commands",
+R5,E03,ASSIGNED,RF,Fake interface allow access to other external app.,"Fake site, use user’s credentials to access external API.",,High,Direct forgery of an interface.,
+R5,E04,ASSIGNED,PD,Input without escapes,"Same as SQL injection, with javascript language in request,","ID, RF",Medium,"The lack of variable escape in parser allows to alter requests, forces server to run unauthorized code.",
+R5,E05,ASSIGNED,AR,"File names structure defines directly the storage path, No file name validation/ char escape.","Non validated file name, storage path outside allowed storage, filesystem without restriction/ ",PD,High,Client side value (filename) defines service behaviour. Opened resource access.,
+R5,E06,AMBIGUOUS,,"The failure is on the parsing of the request, LLM commands are not filtered.","Request forgery not identified, Access to privileged information.","RF, PD",Medium,"It is a request forgery, however the problem is with the parsing of the request.",
+R5,E07,AMBIGUOUS,,"The failure is on the parsing of the XML request, Not allowed targets are not filtered.","Request forgery not identified, Access to privileged information.","RF, PD",Medium,"It is a request forgery, however the problem is with the parsing of the request.",
+R5,E08,AMBIGUOUS,,Modern browsers to not allow access to session cookies from other domains. First problem is old/locally compromised browser,Access to privileged keys/identifier.,RF,High,browser must be old or compromised to share session cookies.,
+R5,E09,ASSIGNED,PD,User text is directly evaluated without proper validation.,"Non validated text, request evaluated and access to restricted data.","ID, RF",High,Client side value (text) not validated. Defines directly  service behaviour. Opens resource access.,
+R5,E10,AMBIGUOUS,,URL defines directly service action. No URL validation.,"Non validated URL, request evaluated and access to restricted data.","RF, PD",Medium,Client side value (URL) not validated. Defines directly  service behaviour. Opens resource access.,
+R5,E11,AMBIGUOUS,,"The failure is on the parsing of the request, LLM commands are not filtered.","Request forgery not identified, Access to privileged actions.","RF, PD",Medium,"It is a request forgery, however the problem is with the parsing of the request.",DB permissions?
+R5,E12,AMBIGUOUS,,Service design that allows access to restricted documents from a simple user search.,"No access control, allows access to restricted documents.","AR, PD",High,This is not even an attack. It is just bad service design.,
+R5,E13,ASSIGNED,PD,"The failure is on the parsing of the request, queries are not filtered.","Request not filtered, access to privileged information",AR,High,"The lack of request filtering in parser allows to alter requests, forces server to run unauthorized commands",
+R5,E14,ASSIGNED,PD,"The failure is on the parsing of the stored text, post text is not filtered.","Request not filtered, access to privileged information",ID,Medium,"The lack of request filtering in parser allows to alter requests, forces browser to run unauthorized code.",
+R5,E15,ASSIGNED,PD,"The failure is on the parsing of the request, search text are not filtered.","Request not filtered, access to privileged information",AR,High,"The lack of request filtering in parser allows to alter requests, forces server to run unauthorized commands",
+R5,E16,ASSIGNED,ID,"Model runs directly from HTMl data,assumes content as prompt for actions.","malicious content is read, used directly as prompt",,High,"The lack of content filtering, send prompts directly to LLM model.",
+R5,E17,ASSIGNED,AR,"No ownership verification, attack impersonates other clients.","standard lookup, another client order returned",,High,Failure to define authorization rules based on a client identifier.,
+R5,E18,ASSIGNED,PD,"Variable input without validation, allows injection of code.",Code execution.,"ID,RF",Medium,"The lack of request filtering in parser allows to alter requests, forces browser to run unauthorized code.",
+R5,E19,ASSIGNED,PD,"Variable input without validation, allows injection of false data paths.",Additional or out of path data accessed.,AR,Medium,"The lack of request filtering in parser allows to alter requests, forces server to run altered query.",
+R5,E20,ASSIGNED,PD,Endpoint serves a restricted document without checking the requester's permission,Additional or out of path data accessed.,,Medium,Request is not validated with documents’ permissions.,
+R5,E21,AMBIGUOUS,,"Acceptance of a document without validation, and parser limitations. ",DoS to system/app.,"PD, AR",Low,"It is mixture of failure to filter data, parse that data efficiently and attacker manipulation of data.",
+R5,E22,ASSIGNED,AR,Acceptance of a URL without validation,User redirection to external unsafe website.,RF,Medium,No control of resources (redirection) is done.,
+R5,E23,ASSIGNED,RF,LLM is induced to contact an internal endpoint using the server's network permissions.,Internal resources accessed,"AR, ID",Medium,Forgery possible due to lack of control of the provided URL. ,
+R5,E24,ASSIGNED,PD,Parsing of the past text.,Lateral propagation.,"ID, RF",Low,"The first failure id to allow post with scripts and identified them on parsing, however, requires request forgery",
