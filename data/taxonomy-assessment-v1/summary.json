@@ -1,0 +1,32 @@
+{
+  "evaluator_count": 5,
+  "case_count": 24,
+  "response_count": 120,
+  "reference_comparison": {
+    "cases": 120,
+    "definite": 94,
+    "same": 66,
+    "different": 28,
+    "ambiguous": 23,
+    "no_fit": 2,
+    "missing_category": 1,
+    "insufficient": 0,
+    "out_of_scope": 0,
+    "reference_agreement_percent": 70.2,
+    "denominator": "Definite assignments (ASSIGNED with a valid primary category)"
+  },
+  "pairwise_comparison": {
+    "pair_count": 10,
+    "minimum_comparable": 6,
+    "maximum_comparable": 24,
+    "minimum_agreement_percent": 50.0,
+    "maximum_agreement_percent": 89.5,
+    "denominator": "Cases with definite assignments from both evaluators in the pair"
+  },
+  "analysis_notes": [
+    "Reference agreement and pairwise evaluator agreement are separate descriptive quantities.",
+    "Author-reference categories are manuscript classifications, not an independently established ground truth.",
+    "Ambiguous, no-fit, and missing-category responses are preserved but excluded from definite-assignment denominators.",
+    "No adjudication, imputation, or adjustment for chance agreement is performed."
+  ]
+}

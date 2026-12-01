@@ -1,0 +1,64 @@
+{
+  "data_version": "taxonomy-assessment-v1",
+  "release_date": "2026-11-30",
+  "encoding": "UTF-8",
+  "csv_convention": "Comma-separated; quoted fields may contain line breaks. Empty fields preserve unfilled source cells.",
+  "category_codes": {
+    "PD": "Parser-Driven Injections",
+    "ID": "Interpreter-Driven Injections",
+    "AR": "Access & Resource Control",
+    "RF": "Request & Interaction Forgery"
+  },
+  "definitions_source": "The original evaluator brief provides the definitions supplied for the assessment.",
+  "response_fields": {
+    "evaluator_id": "Public code R1–R5, consistent with the manuscript.",
+    "case_id": "Original case identifier E01–E24.",
+    "status_original": "Assessment status exactly as submitted, including the NO-FIT spelling variant.",
+    "primary_category_original": "Primary category cell exactly as submitted. An entered category does not override an AMBIGUOUS status.",
+    "first_violated_boundary": "Original description of the first violated boundary.",
+    "downstream_stages": "Original account of subsequent stages, including submitted order and line breaks.",
+    "alternative_categories": "Original alternative-category entry.",
+    "confidence": "Original confidence entry; empty values remain empty.",
+    "rationale": "Original explanation, retaining its language, spelling, and substantive claims.",
+    "missing_information": "Original missing-information or assumption entry."
+  },
+  "case_fields": {
+    "case_id": "Original identifier.",
+    "scenario_title": "Descriptive label added for the evidence inventory; these labels were not headings in the blinded case brief.",
+    "origin": "Manuscript-derived scenario or constructed illustration, following Section 5.5.",
+    "description": "Exact scenario text extracted from the original evaluator brief."
+  },
+  "reference_fields": {
+    "case_id": "Original identifier.",
+    "scenario_title": "Descriptive label for navigation.",
+    "reference_category": "Authors' manuscript reference category, distinct from evaluator observations and not an independently established ground truth.",
+    "manuscript_basis": "Table/section location supporting the manuscript reference category."
+  },
+  "feedback_fields": {
+    "evaluator_id": "Public evaluator code.",
+    "record_type": "final_feedback or clarification_question.",
+    "case_id": "Case identifier for a case-specific clarification; otherwise empty.",
+    "question": "Original feedback prompt or submitted clarification question.",
+    "response": "Original response to a final-feedback prompt; empty if not supplied.",
+    "date_sent": "Recorded clarification date; empty if not supplied.",
+    "coordinator_response": "Recorded answer to a clarification; empty if not supplied.",
+    "packet_version_affected": "Recorded affected version; empty if not supplied.",
+    "effect_on_initial_judgment": "Recorded effect on an initial judgment; empty if not supplied."
+  },
+  "analysis_rules": [
+    "For analysis only, status is stripped of surrounding whitespace, converted to uppercase, and hyphens are replaced by underscores; submitted status text is preserved.",
+    "A definite classification requires normalized status ASSIGNED and an exact primary-category value in PD, ID, AR, RF.",
+    "AMBIGUOUS responses remain ambiguous even if a category is entered.",
+    "An ASSIGNED response with an empty primary-category cell is counted as missing category.",
+    "Agreement with the authors is calculated over definite classifications only.",
+    "For each evaluator pair, the denominator contains only cases with definite classifications from both evaluators.",
+    "No adjudication, imputation, or chance-corrected coefficient is included."
+  ],
+  "privacy_and_provenance": [
+    "Direct evaluator identities and profile fields are excluded; public records use R1–R5.",
+    "The nine rating fields and the included feedback remain as submitted. No direct identifying detail required redaction in those fields.",
+    "The mapping between public codes and evaluator identities is not distributed.",
+    "Reference categories were assembled for this public package from the manuscript conventions and the working comparison; the file is not presented as a preregistered or independently validated answer key.",
+    "The instructions requested independent classification; the submitted feedback remains available, including any self-reported prior exposure or outside assistance."
+  ]
+}
